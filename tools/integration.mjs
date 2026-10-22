@@ -217,6 +217,120 @@ try {
         }
         throw Error("Timeout: " + name);
       };
+      const navigationStep = async (name, expression) => {
+        await waitMarker("ui-ready-navigation-" + name);
+        console.log("Navigation UI ready:", name);
+        await new Promise((r) => setTimeout(r, 300));
+        await page.screenshot({
+          path: "test-results/navigation-" + name + ".png",
+        });
+        cdp?.close();
+        const navigationTargets = await fetch(
+          "http://127.0.0.1:" + port + "/json/list",
+        ).then((r) => r.json());
+        let contextId;
+        for (const candidate of navigationTargets.filter(
+          (t) => t.type === "iframe" && t.url.startsWith("vscode-webview:"),
+        )) {
+          cdp = await connect(candidate.webSocketDebuggerUrl);
+          for (const id of cdp.contexts) {
+            const result = await Promise.race([
+              cdp
+                .send("Runtime.evaluate", {
+                  contextId: id,
+                  expression: `!!document.querySelector('#references') && document.querySelector('h1')?.textContent === 'navigazione.yaml'`,
+                  returnByValue: true,
+                })
+                .catch(() => undefined),
+              new Promise((r) => setTimeout(() => r(undefined), 1000)),
+            ]);
+            if (result?.result?.value) {
+              contextId = id;
+              break;
+            }
+          }
+          if (contextId) break;
+          cdp.close();
+        }
+        if (!contextId) throw Error("Navigazione non visibile: " + name);
+
+        if (name === "variant") {
+          await page.getByText("Anteprima verifiche", { exact: true }).click();
+          await cdp.send("Runtime.evaluate", {
+            contextId,
+            expression: `document.querySelector('nav[data-ref="2"] .ref-open').click()`,
+          });
+          await page.screenshot({ path: "test-results/navigation-dialog.png" });
+          await page.keyboard.press("Escape");
+          await new Promise((r) => setTimeout(r, 100));
+          const closed = await cdp.send("Runtime.evaluate", {
+            contextId,
+            expression: `({closed: !document.querySelector('#reference-dialog').open, focus: document.activeElement.className})`,
+            returnByValue: true,
+          });
+          if (
+            !closed.result.value.closed ||
+            closed.result.value.focus !== "ref-open"
+          )
+            throw Error(
+              "Escape must close dialog and return focus to its trigger: " +
+                JSON.stringify(closed.result.value),
+            );
+        }
+        const result = await cdp.send("Runtime.evaluate", {
+          contextId,
+          expression,
+          returnByValue: true,
+        });
+        if (result.exceptionDetails || result.result.value !== true)
+          throw Error(
+            "Navigazione UI fallita: " + name + " " + JSON.stringify(result),
+          );
+        await fs.writeFile(path.join(temp, "ui-done-navigation-" + name), "ok");
+      };
+      await navigationStep(
+        "variant",
+        `(() => {
+        const tools=[...document.querySelectorAll('.ref-tools')];
+        if(tools.length!==2||!tools[1].dataset.description.includes('seconda · da default'))return false;
+        const frame=document.querySelector('iframe');
+        const section=frame.contentDocument.querySelector('section[data-preview-ref="0"]');
+        const expected=frame.getBoundingClientRect().top+section.getBoundingClientRect().top*Number(frame.contentDocument.body.style.zoom);
+        if(Math.abs(tools[0].getBoundingClientRect().top-expected)>2)return false;
+        if(Math.abs(frame.clientWidth-frame.parentElement.clientWidth)>2)return false;
+        if(tools.some(t=>t.children.length!==1||t.getBoundingClientRect().right>frame.getBoundingClientRect().right||t.getBoundingClientRect().left<frame.getBoundingClientRect().left))return false;
+        const trigger=document.querySelector('nav[data-ref="2"] .ref-open');
+        trigger.click();
+        const dialog=document.querySelector('#reference-dialog');
+        if(!dialog.open||!dialog.textContent.includes('seconda · da default'))return false;
+        const actions=[...dialog.querySelectorAll('[data-destination]')];
+        if(actions[0].getBoundingClientRect().bottom>actions[1].getBoundingClientRect().top)return false;
+        const bounds=dialog.getBoundingClientRect();
+        if(bounds.left<0||bounds.right>innerWidth||bounds.top<0||bounds.bottom>innerHeight)return false;
+        dialog.dispatchEvent(new MouseEvent('click',{clientX:0,clientY:0}));
+        if(dialog.open)return false;
+        trigger.click();
+        dialog.querySelector('[data-destination="variant"]').click();return true;
+      })()`,
+      );
+      await navigationStep(
+        "yaml",
+        `(() => {document.querySelector('nav[data-ref="2"] .ref-open').click();document.querySelector('#reference-dialog [data-destination="yaml"]').click();return true})()`,
+      );
+      await navigationStep(
+        "reverse",
+        `(() => {
+        const nav=document.querySelector('nav[data-ref="2"]');
+        if(nav.dataset.revealed!=='true')throw Error('Reverse not revealed '+JSON.stringify({highlight,dataset:nav.dataset,checked:document.querySelector('#references').checked}));
+        const toggle=document.querySelector('#references');toggle.click();
+        if(getComputedStyle(nav).display!=='none')throw Error('References not hidden');
+        toggle.click();return true;
+      })()`,
+      );
+      await navigationStep(
+        "follow",
+        `(() => {document.querySelector('#follow').click();return true})()`,
+      );
       await waitMarker("ui-ready-random-cancel");
       await page
         .getByText("Mantieni l’ordine del YAML", { exact: true })
@@ -237,7 +351,14 @@ try {
       await input.fill("7F3A9C2D84B610EF");
       await page.keyboard.press("Enter");
     } catch (e) {
+      console.error("UI test failure", e);
       await Promise.all([
+        ...["variant", "yaml", "reverse", "follow"].map((name) =>
+          fs.writeFile(
+            path.join(temp, "ui-done-navigation-" + name),
+            String(e),
+          ),
+        ),
         fs.writeFile(path.join(temp, "ui-done-cancel"), String(e)),
         fs.writeFile(path.join(temp, "ui-done-select"), String(e)),
       ]);

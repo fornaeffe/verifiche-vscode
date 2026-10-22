@@ -8,6 +8,7 @@ import { checkDependencies } from "./dependencies";
 import { checkSetup } from "./setup";
 import { checkStyleDocuments } from "./styles";
 import { checkRandomOrder } from "./random-order";
+import { checkNavigation } from "./navigation";
 
 export async function run() {
   const root = process.env.VERIFICHE_TEST_ROOT!;
@@ -426,6 +427,7 @@ blocchi:
   await checkSettings(api.preview);
   await checkStyleDocuments(api.preview, extension.extensionPath);
   await checkSetup(extension, api);
+  await checkNavigation(api);
   await checkRandomOrder(api);
   api.preview.dispose();
   console.log(

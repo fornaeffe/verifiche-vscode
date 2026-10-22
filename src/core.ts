@@ -289,7 +289,9 @@ export function render(
   trace: string,
   lib: Library,
   onDependency?: (file: string) => void,
+  previewReferences = false,
 ) {
+  let referenceIndex = 0;
   const t = v.tracce.find((t: any) => String(t.id) === trace);
   if (!t) throw Error("Traccia inesistente");
   let count = 0,
@@ -317,6 +319,7 @@ export function render(
         if (b.istruzioni !== undefined)
           return `<div class="istruzioni">${score(b.istruzioni.punti)}${instruction(b.istruzioni)}</div>`;
         if (b.esercizio) {
+          const reference = referenceIndex++;
           const u =
             typeof b.esercizio === "string"
               ? { ...b, id: b.esercizio }
@@ -330,7 +333,7 @@ export function render(
               `${u.id}, traccia ${trace}: variante non risolta (${variant})`,
             );
           order.push(u.id);
-          return `<section class="esercizio ${e.tipo.toLowerCase()} ${esc(u.attributi?.class || "")}" ${u.attributi?.style ? `style="${esc(u.attributi.style)}"` : ""}><span class="numero">${++count}.</span>${score(u.punti)}${content(e.varianti[variant], e.tipo, !!e.origine)}</section>`;
+          return `<section${previewReferences ? ` data-preview-ref="${reference}"` : ""} class="esercizio ${e.tipo.toLowerCase()} ${esc(u.attributi?.class || "")}" ${u.attributi?.style ? `style="${esc(u.attributi.style)}"` : ""}><span class="numero">${++count}.</span>${score(u.punti)}${content(e.varianti[variant], e.tipo, !!e.origine)}</section>`;
         }
         throw Error("Blocco non riconosciuto");
       })

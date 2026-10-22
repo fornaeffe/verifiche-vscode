@@ -137,6 +137,10 @@ export function registerCommands(
   register("preview", async (uri?: vscode.Uri) =>
     preview.show(await target(uri), true),
   );
+  register("revealPreview", async (uri?: vscode.Uri, given?: number) => {
+    const doc = await target(uri);
+    await preview.revealReference(doc, offset(doc, given));
+  });
   register(
     "template",
     async (uri?: vscode.Uri, type?: ExerciseTemplateType) => {

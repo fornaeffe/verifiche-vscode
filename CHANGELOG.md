@@ -1,5 +1,13 @@
 # Novità
 
+## Non rilasciato
+
+- Riferimenti ai sorgenti nell’anteprima: occorrenza YAML e variante Markdown,
+  riuso delle schede aperte e modalità fissata alla verifica durante la modifica.
+  Un’icona sovrapposta al foglio apre un dialog con i due collegamenti.
+- CodeLens **Mostra nell’anteprima** per ciascun esercizio YAML, con evidenziazione
+  dell’occorrenza e segnalazione delle omissioni nella traccia corrente.
+
 ## 0.1.5 — 2026-10-15
 
 - Gruppi con `ordine_casuale: true`, anche annidati: scelta del riordino durante

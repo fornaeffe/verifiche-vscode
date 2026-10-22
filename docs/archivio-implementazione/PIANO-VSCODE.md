@@ -17,7 +17,7 @@ Creare e modificare verifiche ed esercizi con uno sforzo non superiore al preced
 - Nuova traccia: prima variante non vuota non ancora utilizzata nella verifica, nell’ordine testuale; esaurite le varianti, assegnazione esplicita `''`. Regola aggiornata il 15 ottobre 2026.
 - Nuovo esercizio inserito nella verifica: nessuna assegnazione. Non associare automaticamente varianti vuote o segnaposto.
 - Assegnazione sequenziale: ordine delle tracce dichiarato e ordine testuale delle varianti; traccia pubblica prima, destinataria della prima variante per default. Tracce eccedenti senza assegnazione, senza riciclo automatico.
-- Focus sull'esercizio: anteprima delle sue varianti, anche se aperto dalla verifica. Focus sulla verifica: anteprima della verifica.
+- Focus sull'esercizio: anteprima delle sue varianti. Dal 22 ottobre 2026, il collegamento **Apri variante** nell’anteprima mantiene invece la verifica fissata durante la modifica; **Segui editor**, cambio documento o chiusura delle schede terminano il flusso secondo le regole del [manuale](../guida/anteprima-pdf.md#consultare-lanteprima). Focus sulla verifica: anteprima della verifica.
 - Selettore varianti: modalità temporanea dello stesso pannello laterale.
 - Incolla immagini e drop immagini richiesti nella nuova versione.
 - Duplicazione, organizzazione/spostamento dei file e ricerca affidati a Explorer e alle funzioni native VS Code. Nessun explorer, motore di ricerca o catalogo visuale proprietario.
@@ -144,6 +144,7 @@ Provare presto il gesto di drop dall'Explorer verso l'editor, incluse le eventua
 
 - Una webview laterale richiudibile. Ricordare traccia e scorrimento per verifica.
 - Documento esercizio attivo: visualizzare le varianti nell'ordine del file. Documento verifica attivo: visualizzare la traccia selezionata. Il focus su Explorer o sul pannello stesso non deve cancellare l'anteprima.
+- Estensione del contratto, 22 ottobre 2026: riferimenti per occorrenza nell’anteprima, collegamenti all’uso YAML e alla variante Markdown con riuso schede, modalità fissata alla verifica e percorso inverso tramite CodeLens per esercizio. Nessun indice aggiuntivo. Pulsanti icona sovrapposti al bordo interno destro del foglio con dialog dei comandi; ciclo di vita nel manuale; verifiche registrate nel TODO.
 - Modalità selezione variante: memorizzare documento, intervallo, traccia e versione sorgente dell'associazione. Mostrare tutte le varianti con contenuto renderizzato e scelta «nessuna assegnazione». Click o Invio applicano; Esc annulla. Dopo la scelta tornare alla verifica e al suo punto di lavoro. Se cambia il sorgente, rivalidare il bersaglio.
 - Passaggio esplicito a un altro documento chiude la selezione temporanea senza applicarla e mostra l'anteprima di quel documento.
 - Aggiornamento breve e ritardato durante la digitazione; scartare risposte obsolete. Anteprima errata: messaggio chiaro, niente risultato vecchio presentato come corrente.

@@ -46,6 +46,18 @@ versione. I contenuti non ricevono il nonce degli script del pannello.
 Anche le schede esercizio e del selettore includono la classe del tipo, necessaria
 per risposte VF/Etichettare e interlinea Completamento.
 
+Il rendering può annotare le occorrenze con indici strutturali solo per l’anteprima,
+contando anche gli esercizi omessi. `preview.ts` associa questi indici ai range YAML
+e alla variante risolta nello snapshot; i messaggi di navigazione richiedono la
+generazione corrente e sorgenti ancora coerenti. `media/preview-navigation.js`
+sovrappone al foglio un pulsante icona per esercizio, senza riservare colonne.
+Un dialog modale nativo, posizionato vicino al pulsante e limitato al viewport,
+mostra i due comandi su righe separate; Esc e clic esterno lo chiudono restituendo
+il focus al pulsante. Controlli e script restano nel pannello esterno agli iframe. I PDF non ricevono annotazioni o controlli. L’apertura dei sorgenti
+riusa i gruppi con schede esistenti e fissa la verifica durante il lavoro sugli
+esercizi raggiunti. Cambio documento e chiusura schede regolano il ritorno al
+comportamento ordinario; la tabella dei casi è nel manuale dell’anteprima.
+
 `dependencies.ts` conserva i percorsi usati dall’anteprima corrente (anche nel
 selettore) e, separatamente, dalla diagnostica dei documenti visibili o in anteprima.
 `extension.ts` filtra e raggruppa gli eventi dei buffer e del filesystem su questi

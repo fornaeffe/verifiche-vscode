@@ -15,6 +15,7 @@ dati pertinente aperto; per l’export apri la verifica e controlla la traccia n
 | Crea cartella dati…         | `verifiche.createDataFolder`      | Setup anche senza documenti; nuova finestra                                                              |
 | Inserisci template          | `verifiche.template`              | File dati vuoto; CodeLens per verifica e per ciascun tipo esercizio. Dalla Palette il tipo esercizio è A |
 | Apri anteprima              | `verifiche.preview`               | File esercizio/verifica; pulsante nel titolo editor e menu contestuale                                   |
+| Mostra nell’anteprima       | `verifiche.revealPreview`         | Verifica, cursore nel blocco esercizio; CodeLens accanto a Prima/Dopo                                    |
 | Inserisci blocco            | `verifiche.addBlock`              | Verifica, posizione del cursore; CodeLens prima/dopo/dentro gruppo e menu contestuale                    |
 | Aggiungi traccia            | `verifiche.addTrace`              | Verifica; CodeLens sopra le tracce                                                                       |
 | Elimina traccia             | `verifiche.deleteTrace`           | Verifica; lampadina sulla traccia e conferma eliminazione                                                |

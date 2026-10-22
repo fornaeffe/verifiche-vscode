@@ -115,6 +115,8 @@ export class Providers implements vscode.CodeLensProvider {
         const at = b.node.range![0];
         lens(at, "+ Prima", "addBlock", [at, "before"]);
         lens(at, "+ Dopo", "addBlock", [at, "after"]);
+        if (b.node.has("esercizio"))
+          lens(at, "Mostra nell’anteprima", "revealPreview", [at]);
         if (b.node.has("gruppo"))
           lens(at, "+ Nel gruppo", "addBlock", [at, "inside"]);
       }

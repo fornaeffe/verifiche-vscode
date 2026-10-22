@@ -9,6 +9,42 @@ oppure la traccia selezionata di una verifica. Si può chiudere e riaprire con
 **Verifiche: Apri anteprima**. `verifiche.autoPreview: false` disattiva l’apertura automatica.
 I contenuti non salvati partecipano al rendering.
 
+**Mostra riferimenti** aggiunge un piccolo pulsante **ⓘ** vicino al bordo destro
+interno del foglio, all’altezza di ogni esercizio. Il pulsante apre un dialog con
+numero, percorso, variante effettiva e i due comandi su righe separate; «da default»
+indica un’assegnazione ereditata. Puoi raggiungere il pulsante con Tab e aprirlo
+con Invio o Spazio. Esc o un clic all’esterno chiudono il dialog.
+
+Il foglio usa tutta la larghezza disponibile anche con i riferimenti visibili.
+Pulsanti e dialog sono strumenti sovrapposti dell’anteprima, assenti dai PDF.
+
+- **Vai al riferimento YAML** seleziona l’esatta occorrenza nella verifica,
+  anche per esercizi ripetuti o gruppi annidati.
+- **Apri variante** apre il Markdown sul delimitatore della variante mostrata.
+- Il CodeLens **Mostra nell’anteprima**, accanto a quelli di inserimento sopra
+  ciascun esercizio YAML, scorre alla sua rappresentazione e la evidenzia.
+  Se è omesso nella traccia corrente, un messaggio invita a scegliere un’altra traccia.
+
+I collegamenti riutilizzano una scheda del file già aperta, anche in un altro
+gruppo editor. Aprendo il sorgente dall’anteprima, questa resta fissata alla
+verifica e alla traccia, continuando ad aggiornarsi durante le modifiche.
+L’intestazione segnala la modalità e offre **Segui editor** per terminarla.
+
+| Azione durante la modalità fissata                                            | Comportamento                                                          |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Passare tra la verifica e gli esercizi aperti dai suoi collegamenti           | Resta fissata                                                          |
+| Chiudere uno di più esercizi raggiunti                                        | Resta fissata finché ne rimane uno aperto                              |
+| Chiudere l’ultimo esercizio raggiunto                                         | Torna a seguire l’editor                                               |
+| Chiudere la verifica                                                          | Segue il documento dati attivo; se assente chiude il pannello          |
+| Attivare un altro file verifica o esercizio                                   | Segue il nuovo documento                                               |
+| Attivare un file estraneo ai contenuti                                        | Termina la modalità fissata e conserva l’ultima anteprima identificata |
+| Spostare il focus sul pannello o sulla barra laterale                         | Resta fissata                                                          |
+| Aprire esplicitamente un’anteprima, il selettore varianti o usare il CodeLens | Torna alla modalità ordinaria per il documento richiesto               |
+| Chiudere il pannello                                                          | Termina la modalità fissata                                            |
+
+Se i sorgenti cambiano mentre si segue un collegamento, l’anteprima viene
+aggiornata e può chiedere di ripetere il comando.
+
 Nella verifica il menu in alto cambia traccia. Il selettore varianti è una modalità
 temporanea dello stesso pannello: conferma con **Usa …** o **Nessuna assegnazione**,
 oppure annulla con **Annulla (Esc)**. Chiudi esplicitamente il selettore prima
@@ -62,9 +98,9 @@ riproducibile, anche passando da **Tutti i PDF** all’export della singola trac
 Semi diversi possono comunque produrre lo stesso ordine; modificare contenuti,
 struttura o ID della traccia può cambiare il risultato con il medesimo seme.
 
-| Ordine scelto | Nome del PDF della traccia `1` |
-| --- | --- |
-| Originale | `traccia-1.pdf` |
+| Ordine scelto                       | Nome del PDF della traccia `1`        |
+| ----------------------------------- | ------------------------------------- |
+| Originale                           | `traccia-1.pdf`                       |
 | Casuale, seme automatico o inserito | `traccia-1.seme-7f3a9c2d84b610ef.pdf` |
 
 Le cartelle di destinazione restano quelle configurate. Un nuovo seme conserva

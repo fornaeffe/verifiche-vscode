@@ -61,6 +61,22 @@ Usare fixture sintetiche e profili isolati per le prove tecniche.
 
 ## Completato
 
+- [x] **Navigazione tra anteprima e sorgenti** (22 ottobre 2026): riferimenti
+      per occorrenza con percorso e variante effettiva/default, collegamenti al YAML
+      e alla variante Markdown con riuso delle schede aperte; CodeLens inverso accanto
+      a Prima/Dopo. Modalità fissata con aggiornamenti dei contenuti e ritorno a Segui
+      editor regolato da attivazione documenti e chiusura schede; casi nel manuale.
+      Un solo pulsante icona sovrapposto al bordo interno destro del foglio per
+      esercizio, con dialog dei due comandi su righe separate e nessuna colonna
+      riservata. Controlli esterni agli iframe e assenti dai PDF.
+      Verificati 39 test, build, controllo documentale ed Extension Host Windows
+      VS Code 1.100.0 con clic CDP nei due sensi, CodeLens, schede riutilizzate,
+      esercizi ripetuti/annidati/omessi e chiusure. Verificati anche icone interne
+      al foglio a tutta larghezza, dialog nei limiti del pannello, comandi su due
+      righe, chiusura con Esc/clic esterno e ripristino del focus. Nessun indice aggiunto.
+      Manuale, architettura e contratto iniziale aggiornati. Restano da provare il
+      flusso nell’uso quotidiano e su macOS/Linux; nessun nuovo VSIX creato o installato.
+
 - [x] **Preparazione release 0.1.5** (15 ottobre 2026): versione coerente in
   manifest e lockfile, changelog datato per i gruppi riordinabili casualmente.
   Eseguiti `npm ci`, controllo documentale, 38 test, build ed Extension Host

@@ -33,12 +33,18 @@ export function activate(context: vscode.ExtensionContext) {
     );
     if (editor && loc) {
       void providers.diagnose(editor.document);
-      await preview.show(editor.document);
+      await preview.activeEditor(editor.document);
     }
+    if (!editor || !loc) await preview.activeEditor(editor?.document);
     providers.retain(documents());
   };
   context.subscriptions.push(
     vscode.window.onDidChangeActiveTextEditor((e) => void active(e)),
+  );
+  context.subscriptions.push(
+    vscode.window.tabGroups.onDidChangeTabs((e) => {
+      if (e.closed.length) void preview.tabsClosed();
+    }),
   );
   const changed = new Map<
     string,
