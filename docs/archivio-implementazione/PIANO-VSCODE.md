@@ -341,6 +341,13 @@ Per riprendere il lavoro:
   collaudi manuali ancora aperti nel TODO. Nessuna installazione ordinaria,
   pubblicazione, creazione di tag, commit o push.
 
+- Preparazione release 0.1.6, 22 ottobre 2026: navigazione anteprima/sorgenti
+  con icone e dialog inclusa nel VSIX; lockfile allineato e `markdown-it` 14.3.3.
+  Superati 39 test, build, documentazione ed Extension Host Windows VS Code
+  1.100.0, anche sul pacchetto estratto, con navigazione, dialog e PDF.
+  Verificati manuale e CLI distribuiti. Esiti, audit e limiti manuali nel TODO;
+  nessuna pubblicazione, installazione ordinaria, creazione di tag, commit o push.
+
 ## 10. Riferimenti tecnici verificati nella valutazione
 
 - [Funzionalità linguistiche VS Code](https://code.visualstudio.com/api/language-extensions/programmatic-language-features): CodeLens, azioni, diagnostica, navigazione.

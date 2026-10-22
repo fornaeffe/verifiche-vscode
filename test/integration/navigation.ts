@@ -84,7 +84,10 @@ blocchi:
   if (ui) await marker("variant");
   else await preview.navigateReference(2, "variant");
   await waitFor(
-    () => vscode.window.activeTextEditor?.document === ex && !!preview.snapshot,
+    () =>
+      vscode.window.activeTextEditor?.document === ex &&
+      !!preview.snapshot &&
+      preview.panel.webview.html.includes("Anteprima fissata"),
   );
   assert.equal(preview.document, doc);
   assert.equal(vscode.window.activeTextEditor?.document, ex);
@@ -116,7 +119,12 @@ blocchi:
   await preview.navigateReference(2, "variant");
   if (ui) await marker("follow");
   else await preview.followEditor();
-  await waitFor(() => preview.document === ex && !!preview.panel);
+  await waitFor(
+    () =>
+      preview.document === ex &&
+      !!preview.panel &&
+      !preview.panel.webview.html.includes("Anteprima fissata"),
+  );
   assert.equal(preview.document, ex);
   assert.doesNotMatch(preview.panel.webview.html, /Anteprima fissata/);
   // Old webview messages must not navigate after a new snapshot is installed.
@@ -170,6 +178,9 @@ blocchi:
     );
   await vscode.window.tabGroups.close(exTabs);
   await preview.tabsClosed();
+  await waitFor(
+    () => !preview.panel.webview.html.includes("Anteprima fissata"),
+  );
   assert.doesNotMatch(preview.panel.webview.html, /Anteprima fissata/);
   // Closing the exam releases the pin and follows the exercise still open.
   await new Promise((r) => setTimeout(r, 600));
@@ -190,7 +201,11 @@ blocchi:
     );
   await vscode.window.tabGroups.close(examTabs);
   await preview.tabsClosed();
-  await waitFor(() => preview.document === reopenedExercise);
+  await waitFor(
+    () =>
+      preview.document === reopenedExercise &&
+      !preview.panel.webview.html.includes("Anteprima fissata"),
+  );
   assert.doesNotMatch(preview.panel.webview.html, /Anteprima fissata/);
   console.log(
     "PASS: preview navigation, repeated/nested references, existing tabs, reverse CodeLens, follow editor and tab closure lifecycle",

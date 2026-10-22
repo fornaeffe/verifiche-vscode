@@ -61,6 +61,20 @@ Usare fixture sintetiche e profili isolati per le prove tecniche.
 
 ## Completato
 
+- [x] **Preparazione release 0.1.6** (22 ottobre 2026): manifest e lockfile
+  allineati, changelog datato; `markdown-it` aggiornato da 14.3.2 a 14.3.3
+  per GHSA-gfr2-rv44-r23c e GHSA-vfgh-jcmw-g37q. Rimane soltanto la segnalazione
+  bassa nota di KaTeX, senza aggiornamenti major. Stabilizzate le attese del test
+  di navigazione rispetto all’HTML aggiornato della modalità fissata.
+  Superati `npm ci`, 39 test, build, controllo documentale ed Extension Host
+  Windows VS Code 1.100.0. Generato `verifiche-vscode-0.1.6.vsix`, conservando
+  il pacchetto precedente in `test-results/`; verificati versione, risorse,
+  documenti distribuiti ed esclusioni. Superata l’intera suite sul VSIX estratto,
+  inclusi dialog, navigazione, riuso schede, chiusure, PDF e resa schermo/stampa;
+  la CLI inclusa valida gli esempi senza errori o avvisi. Hash SHA-256 registrato
+  nel report di preparazione in `test-results/`. Restano i collaudi manuali sopra;
+  nessuna installazione ordinaria, pubblicazione, creazione di tag, commit o push.
+
 - [x] **Navigazione tra anteprima e sorgenti** (22 ottobre 2026): riferimenti
       per occorrenza con percorso e variante effettiva/default, collegamenti al YAML
       e alla variante Markdown con riuso delle schede aperte; CodeLens inverso accanto

@@ -1,12 +1,15 @@
 # Novità
 
-## Non rilasciato
+## 0.1.6 — 2026-10-22
 
 - Riferimenti ai sorgenti nell’anteprima: occorrenza YAML e variante Markdown,
   riuso delle schede aperte e modalità fissata alla verifica durante la modifica.
   Un’icona sovrapposta al foglio apre un dialog con i due collegamenti.
 - CodeLens **Mostra nell’anteprima** per ciascun esercizio YAML, con evidenziazione
   dell’occorrenza e segnalazione delle omissioni nella traccia corrente.
+
+- Aggiornamento di `markdown-it` a 14.3.3 per correggere i rallentamenti quadratici
+  nel parsing HTML e dei riferimenti a link.
 
 ## 0.1.5 — 2026-10-15
 

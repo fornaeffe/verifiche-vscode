@@ -40,7 +40,7 @@
   },
   "dependencies": {
     "katex": "^0.16.22",
-    "markdown-it": "^14.1.0",
+    "markdown-it": "^14.3.3",
     "playwright": "^1.55.0",
     "yaml": "^2.8.1"
   },
