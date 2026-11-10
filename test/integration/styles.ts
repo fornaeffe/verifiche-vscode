@@ -37,6 +37,10 @@ export async function checkStyleDocuments(preview: any, extensionPath: string) {
       "Scrivi le etichette.\n\n- " + long + "\n- Seconda etichetta.",
     ],
     ["Completamento", "Completa: una mole contiene __________ particelle."],
+    [
+      "Associazione",
+      "Collega gli elementi.\n\n## Sinistra\n\n- **Fusione**\n- $\\ce{H2O}$\n\n## Destra\n\n- Acqua\n- Passaggio da uno stato fisico a un altro, descritto con un testo su più righe.\n- Distrattore",
+    ],
   ] as const;
   try {
     // The parent-of-content stylesheet is a deliberate decoy for the PDF regression.
@@ -72,6 +76,10 @@ export async function checkStyleDocuments(preview: any, extensionPath: string) {
     );
     assert.equal(files?.length, 1);
     await fs.copyFile(files![0], path.join(output, "style-nested.pdf"));
+    assert.equal(
+      await fs.readFile(cssFile, "utf8"),
+      css + '\nbody::after { content: "STILE-RADICE"; }\n',
+    );
     // Check every template also in the exercise-preview wrapper (no .esercizio section).
     for (const [type] of samples) {
       await preview.show(
@@ -90,6 +98,6 @@ export async function checkStyleDocuments(preview: any, extensionPath: string) {
     else await fs.unlink(cssFile);
   }
   console.log(
-    "PASS: all five exercise types, image/math, points, page break, custom CSS from workspace root with nested contents; preview/PDF artifacts saved",
+    "PASS: all six exercise types, image/math, points, page break, unchanged custom CSS from workspace root with nested contents; preview/PDF artifacts saved",
   );
 }

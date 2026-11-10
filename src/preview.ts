@@ -469,13 +469,17 @@ export class Preview {
         `<style>${katex}</style>`,
       )
       .replace(
+        '<link rel="stylesheet" href="/stili/associazione.css">',
+        `<style>${fs.readFileSync(this.context.asAbsolutePath("media/associazione.css"), "utf8")}</style>`,
+      )
+      .replace(
         '<link rel="stylesheet" href="/stili/predefinito.css">',
         `<style>${style}</style>`,
       );
   }
   private page(body: string, loc: Location, dependencies: Dependencies) {
     return this.resources(
-      `<!doctype html><html><head><link rel="stylesheet" href="/vendor/katex.min.css"><link rel="stylesheet" href="/stili/predefinito.css"><style>html{background:white;color:black}body{font:15px Arial,sans-serif!important;width:auto!important;max-width:none!important;margin:14px!important}h2{font-size:16px;margin-top:0}</style></head><body>${body}</body></html>`,
+      `<!doctype html><html><head><link rel="stylesheet" href="/vendor/katex.min.css"><link rel="stylesheet" href="/stili/associazione.css"><link rel="stylesheet" href="/stili/predefinito.css"><style>html{background:white;color:black}body{font:15px Arial,sans-serif!important;width:auto!important;max-width:none!important;margin:14px!important}h2{font-size:16px;margin-top:0}</style></head><body>${body}</body></html>`,
       loc,
       dependencies,
     );

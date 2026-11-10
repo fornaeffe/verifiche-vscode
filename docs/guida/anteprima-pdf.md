@@ -117,6 +117,11 @@ quando i contenuti sono annidati. Se manca, usano lo stile incluso nell’estens
 Il setup ne copia una versione modificabile; le copie personali non vengono
 aggiornate automaticamente con l’estensione.
 
+La struttura di Associazione è inclusa separatamente e caricata prima del CSS
+dei dati: funziona anche con copie precedenti dello stile, senza modificarle.
+Puoi personalizzare `.associazione-colonne`, `.associazione-sinistra`,
+`.associazione-destra`, `.associazione-testo` e `.associazione-punto`.
+
 Lo stile predefinito stampa in A4, con margini di 8 mm, numerazione continua e
 accorgimenti per tenere uniti i blocchi. Un esercizio troppo lungo può comunque
 richiedere di modificare il contenuto o la disposizione dei blocchi.
@@ -136,6 +141,6 @@ Puoi aggiungere in fondo al CSS, per esempio:
 
 Nella verifica applica la classe all’esercizio con `attributi: {class: compatto}`.
 Sono disponibili `.esercizio`, `.a`, `.sm`, `.vf`, `.etichettare`, `.completamento`,
-`.istruzioni`, `.opzioni`, `.risposta`, `.punti`, `.numero`, `.traccia`, `.header`,
+`.associazione`, `.istruzioni`, `.opzioni`, `.risposta`, `.punti`, `.numero`, `.traccia`, `.header`,
 `.page-break` e `footer`. Mantieni CSS e immagini locali per l’uso offline.
 Per forzare una pagina nuova usa il blocco YAML `salto_pagina: true`.

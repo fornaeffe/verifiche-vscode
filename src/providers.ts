@@ -12,7 +12,7 @@ import {
 } from "./host";
 import { enumerate, exercisePath, relativeId } from "./repository";
 import { exerciseInsertion } from "./commands";
-import { exercise, validate } from "./core";
+import { content, exercise, validate } from "./core";
 import { exerciseTemplates } from "./templates";
 import { Dependencies } from "./dependencies";
 
@@ -141,8 +141,25 @@ export class Providers implements vscode.CodeLensProvider {
     ) => diagnostics.push(new vscode.Diagnostic(r, message, severity));
     if (doc.getText().trim())
       try {
-        if (loc.kind === "esercizi") exercise(doc.getText(), loc.id);
-        else {
+        if (loc.kind === "esercizi") {
+          const e = exercise(doc.getText(), loc.id);
+          if (e.tipo === "Associazione")
+            for (const v of variants(doc.getText())) {
+              if (!v.body.trim()) continue; // Empty variants remain saveable drafts.
+              try {
+                content(v.body, e.tipo);
+              } catch (error) {
+                add(
+                  `${v.id}: ${errorMessage(error)}`,
+                  vscode.DiagnosticSeverity.Error,
+                  new vscode.Range(
+                    doc.positionAt(v.start),
+                    doc.positionAt(v.end),
+                  ),
+                );
+              }
+            }
+        } else {
           const s = structure(doc.getText());
           for (const ref of s.references)
             try {

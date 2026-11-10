@@ -248,6 +248,9 @@ e nell’architettura:
 - Drop tramite API native e scelta dentro/prima/dopo per i gruppi.
 - CodeLens dedicati agli inserimenti nelle verifiche; operazioni sulle tracce e scelta variante nelle Code Actions contestuali. Scorciatoie nel [riferimento comandi](../riferimento/comandi-impostazioni.md).
 - Template verifica con traccia pubblica e una ordinaria, titolo dal file.
+- Dal 10 novembre 2026 è disponibile anche il tipo Associazione: sintassi nel
+  [riferimento esercizi](../riferimento/formato-esercizi.md#associazione).
+  Le colonne usano uno stile strutturale incluso prima del CSS personalizzato.
 - Su documento estraneo conservare l’ultima anteprima, identificata dal nome del file; resta da chiudere il selettore temporaneo in questo caso (TODO).
 - Eliminazione manuale dell’ultima variante: bozza salvabile con diagnostica, senza assegnazioni o cancellazioni automatiche degli utilizzi.
 
@@ -347,6 +350,14 @@ Per riprendere il lavoro:
   1.100.0, anche sul pacchetto estratto, con navigazione, dialog e PDF.
   Verificati manuale e CLI distribuiti. Esiti, audit e limiti manuali nel TODO;
   nessuna pubblicazione, installazione ordinaria, creazione di tag, commit o push.
+
+- Consegna Associazione, 10 novembre 2026: aggiunto il sesto tipo con template,
+  validazione e rendering comune a schede, selettore e PDF. Le cartelle dati già
+  esistenti ricevono la struttura tramite il CSS incluso, senza sovrascritture.
+  Superati 43 test, build, controllo documentale, CLI ed Extension Host Windows
+  VS Code 1.100.0; resa schermo/stampa e PDF A4 sintetici verificati, con stesso
+  testo e paginazione fra anteprima ed export. Nessun nuovo VSIX, installazione
+  ordinaria, collaudo macOS/Linux, commit o push.
 
 ## 10. Riferimenti tecnici verificati nella valutazione
 

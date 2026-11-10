@@ -1,5 +1,13 @@
 # Novità
 
+## Non rilasciato
+
+- Tipo **Associazione**: consegna e colonne `## Sinistra` / `## Destra`, con
+  template d'esempio, punti di collegamento e spazio centrale per le linee sulla
+  stampa. Validazione della struttura e supporto in anteprima, selettore e PDF.
+- Stile strutturale di Associazione incluso anche con CSS personali preesistenti,
+  senza sovrascrivere i file della cartella dati.
+
 ## 0.1.6 — 2026-10-22
 
 - Riferimenti ai sorgenti nell’anteprima: occorrenza YAML e variante Markdown,

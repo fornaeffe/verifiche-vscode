@@ -1,0 +1,48 @@
+/* Struttura sempre inclusa, prima dello stile personalizzabile dei dati. */
+.associazione-colonne {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 30fr) minmax(0, 35fr);
+  width: 100%;
+  break-inside: avoid;
+}
+
+.associazione-colonne > ul {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.associazione-sinistra {
+  grid-column: 1;
+}
+
+.associazione-destra {
+  grid-column: 3;
+}
+
+.associazione-colonne > ul > li {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  min-height: 10mm;
+  margin: 0 0 2mm;
+  padding: 0;
+  break-inside: avoid;
+}
+
+.associazione-testo {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.associazione-sinistra .associazione-testo {
+  text-align: right;
+}
+
+.associazione-punto {
+  flex: 0 0 auto;
+  font-size: 8pt;
+  line-height: 1;
+}

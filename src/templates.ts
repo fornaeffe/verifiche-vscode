@@ -43,6 +43,24 @@ export const exerciseTemplates = [
 
 La __________ è __________.`,
   },
+  {
+    type: "Associazione",
+    name: "Associazione",
+    description: "Due colonne di elementi da collegare con linee.",
+    body: `Collega con una linea ciascun elemento della colonna di sinistra alla descrizione corrispondente a destra.
+
+## Sinistra
+
+- Fusione
+- Evaporazione
+- Solidificazione
+
+## Destra
+
+- Passaggio da liquido a gas
+- Passaggio da liquido a solido
+- Passaggio da solido a liquido`,
+  },
 ] as const;
 
 export type ExerciseTemplateType = (typeof exerciseTemplates)[number]["type"];

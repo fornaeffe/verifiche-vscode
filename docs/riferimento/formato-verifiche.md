@@ -190,5 +190,5 @@ Il controllo globale segnala come avvisi i totali diversi fra tracce e gli
 esercizi ripetuti. Gli avvisi richiedono una valutazione del contenuto; non sono
 necessariamente errori. Il salvataggio di bozze resta sempre possibile.
 
-Un [esempio completo](../esempi/contenuti/verifiche/dimostrativa.yaml) include i cinque tipi,
+Un [esempio completo](../esempi/contenuti/verifiche/dimostrativa.yaml) include i sei tipi,
 gruppi, istruzioni differenziate, contenuto libero e salto pagina.

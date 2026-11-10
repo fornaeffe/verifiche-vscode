@@ -16,6 +16,7 @@ test("gli esempi pubblici rendono tutti i tipi e due tracce da 10 punti", async 
   }
   assert.deepEqual([...types].sort(), [
     "A",
+    "Associazione",
     "Completamento",
     "Etichettare",
     "SM",
@@ -30,8 +31,8 @@ test("gli esempi pubblici rendono tutti i tipi e due tracce da 10 punti", async 
   assert.deepEqual(
     result.tracce.map((trace: any) => [trace.id, trace.count, trace.total]),
     [
-      ["prova", 5, 10],
-      ["1", 5, 10],
+      ["prova", 6, 10],
+      ["1", 6, 10],
     ],
   );
   for (const trace of snapshot.exam.tracce) {

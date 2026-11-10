@@ -36,6 +36,10 @@ export async function exportPDF(
     resources.set(url, await fs.readFile(file));
   };
   await load(
+    "/stili/associazione.css",
+    path.join(assetRoot, "../media/associazione.css"),
+  );
+  await load(
     "/stili/predefinito.css",
     await fs
       .access(styleFile)

@@ -14,7 +14,7 @@ dal setup.
    configurata. Per un archivio già popolato controlla prima le collisioni: non
    sovrascrivere tuoi file con lo stesso nome.
 3. Apri `verifiche/dimostrativa.yaml` da Explorer, controlla le due tracce e usa
-   **Verifiche: Controlla tutti i contenuti**. Ogni traccia contiene cinque esercizi
+   **Verifiche: Controlla tutti i contenuti**. Ogni traccia contiene sei esercizi
    e totalizza 10 punti.
 4. Installa Chromium se necessario, poi usa **Tutti i PDF**. Il salto pagina separa
    le due sezioni; l’impaginazione finale dipende anche dal CSS della cartella dati.
@@ -32,7 +32,8 @@ all’editor del sorgente dall’anteprima) e usa **Reveal in File Explorer**
 | [vero-falso.md](contenuti/esercizi/scienze/vero-falso.md)       | Affermazioni VF                                                                                              |
 | [etichette.md](contenuti/esercizi/scienze/etichette.md)         | Elenco con spazio di risposta                                                                                |
 | [completamento.md](contenuti/esercizi/scienze/completamento.md) | Testo da completare e formula matematica                                                                     |
+| [associazione.md](contenuti/esercizi/scienze/associazione.md) | Colonne da collegare, formule e alternativa aggiuntiva |
 | [schema.svg](contenuti/allegati/schema.svg)                     | Allegato sintetico locale                                                                                    |
-| [dimostrativa.yaml](contenuti/verifiche/dimostrativa.yaml)      | Cinque tipi, gruppo annidato, punteggio di gruppo, default, istruzioni per traccia, contenuto e salto pagina |
+| [dimostrativa.yaml](contenuti/verifiche/dimostrativa.yaml)      | Sei tipi, gruppo annidato, punteggio di gruppo, default, istruzioni per traccia, contenuto e salto pagina |
 
 Per costruire da zero un esempio più piccolo segui [La prima verifica](../guida/prima-verifica.md).

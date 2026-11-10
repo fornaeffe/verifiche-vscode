@@ -14,7 +14,7 @@ blocchi:
         "1": Rispondi a tutte le domande della tua traccia.
   - gruppo:
       istruzioni: Prima parte — descrizione e scelta.
-      punti: 4
+      punti: 2
       esercizi:
         - esercizio:
             id: scienze/acqua
@@ -37,5 +37,9 @@ blocchi:
       versioni: {prova: base, "1": seconda}
   - esercizio:
       id: scienze/completamento
+      punti: 2
+      versioni: {prova: base, "1": seconda}
+  - esercizio:
+      id: scienze/associazione
       punti: 2
       versioni: {prova: base, "1": seconda}

@@ -6,7 +6,14 @@ import MarkdownIt from "markdown-it";
 import katex from "katex";
 import "katex/contrib/mhchem";
 
-export const types = ["A", "SM", "VF", "Etichettare", "Completamento"];
+export const types = [
+  "A",
+  "SM",
+  "VF",
+  "Etichettare",
+  "Completamento",
+  "Associazione",
+];
 export const hash = (s: string | Buffer) =>
   crypto.createHash("sha256").update(s).digest("hex");
 export const esc = (s: unknown) =>
@@ -235,6 +242,7 @@ export function markdown(text: string) {
   );
 }
 export function content(text: string, tipo = "A", legacy = false) {
+  if (tipo === "Associazione") return association(text);
   let html = markdown(text);
   if (["SM", "VF", "Etichettare"].includes(tipo)) {
     // Imported XML contains bare list items. Wrap these without altering nested lists.
@@ -262,6 +270,81 @@ export function content(text: string, tipo = "A", legacy = false) {
     );
   }
   return html;
+}
+function association(text: string) {
+  const tokens = md.parse(text, {});
+  const markers = tokens.flatMap((token, i) =>
+    token.type === "heading_open" &&
+    token.tag === "h2" &&
+    token.level === 0 &&
+    ["Sinistra", "Destra"].includes(tokens[i + 1]?.content)
+      ? [{ index: i, name: tokens[i + 1].content, line: token.map![0] }]
+      : [],
+  );
+  if (
+    markers.length !== 2 ||
+    markers[0].name !== "Sinistra" ||
+    markers[1].name !== "Destra"
+  )
+    throw Error(
+      "Associazione: inserire una sola sezione ## Sinistra e una sola ## Destra, in questo ordine",
+    );
+  const [left, right] = markers;
+  const instructions = text
+    .split(/\r?\n/)
+    .slice(0, left.line)
+    .join("\n")
+    .trim();
+  if (!instructions)
+    throw Error("Associazione: manca il testo iniziale di indicazioni");
+  const column = (start: number, end: number, side: string) => {
+    const list = tokens.slice(start, end);
+    const invalid = () =>
+      Error(
+        `Associazione: ${side} richiede un elenco puntato non vuoto, con un solo paragrafo per voce e senza sottoelenchi, immagini o HTML; usare formule in linea`,
+      );
+    if (
+      list[0]?.type !== "bullet_list_open" ||
+      list.at(-1)?.type !== "bullet_list_close"
+    )
+      throw invalid();
+    const items: string[] = [];
+    for (let i = 1; i < list.length - 1; i += 5) {
+      const item = list.slice(i, i + 5);
+      if (
+        item.map((token) => token.type).join(",") !==
+        "list_item_open,paragraph_open,inline,paragraph_close,list_item_close"
+      )
+        throw invalid();
+      const inline = item[2];
+      if (
+        !inline.content.trim() ||
+        !inline.children ||
+        inline.children.some(
+          (token) =>
+            token.type === "image" ||
+            token.type === "html_inline" ||
+            (token.type === "math" && token.meta.display),
+        )
+      )
+        throw invalid();
+      const value = `<span class="associazione-testo">${md.renderer.renderInline(inline.children, md.options, {})}</span>`;
+      const point =
+        '<span class="associazione-punto" aria-hidden="true">●</span>';
+      items.push(
+        `<li>${side === "Sinistra" ? value + point : point + value}</li>`,
+      );
+    }
+    if (!items.length) throw invalid();
+    return `<ul class="associazione-${side.toLowerCase()}" aria-label="Colonna di ${side.toLowerCase()}">${items.join("")}</ul>`;
+  };
+  return (
+    markdown(instructions) +
+    '<div class="associazione-colonne">' +
+    column(left.index + 3, right.index, "Sinistra") +
+    column(right.index + 3, tokens.length, "Destra") +
+    "</div>"
+  );
 }
 export function uses(blocks: any[]): any[] {
   return blocks.flatMap((b) =>
@@ -359,7 +442,7 @@ export function render(
     if (!fs.existsSync(localImages[index]!))
       throw Error("Allegato mancante: " + m[1]);
   }
-  const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>${esc(v.titolo)} — ${esc(trace)}</title><link rel="stylesheet" href="/vendor/katex.min.css"><link rel="stylesheet" href="/stili/predefinito.css"></head><body><div class="header"><span>Nome e cognome: ____________________</span><span>Classe: ______</span><span>Data: __________</span></div><h1>${esc(v.titolo)}</h1><div class="traccia">${esc(t.pubblica ? "Traccia di esempio" : t.etichetta || "Traccia " + trace)}</div>${body}<footer>Totale: ${total.toLocaleString("it-IT")} punti</footer></body></html>`;
+  const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>${esc(v.titolo)} — ${esc(trace)}</title><link rel="stylesheet" href="/vendor/katex.min.css"><link rel="stylesheet" href="/stili/associazione.css"><link rel="stylesheet" href="/stili/predefinito.css"></head><body><div class="header"><span>Nome e cognome: ____________________</span><span>Classe: ______</span><span>Data: __________</span></div><h1>${esc(v.titolo)}</h1><div class="traccia">${esc(t.pubblica ? "Traccia di esempio" : t.etichetta || "Traccia " + trace)}</div>${body}<footer>Totale: ${total.toLocaleString("it-IT")} punti</footer></body></html>`;
   return { html, total, count, order };
 }
 export function validate(

@@ -14,11 +14,17 @@ gli altri collegamenti scelgono direttamente il tipo.
 | `SM` — Scelta multipla | Domanda seguita da elenco                  | Primo elenco trasformato in opzioni alfabetiche                                                 |
 | `VF` — Vero o falso    | Consegna seguita da elenco di affermazioni | Spazi V/F accanto alle affermazioni                                                             |
 | `Etichettare`          | Consegna seguita da elenco                 | Spazio di risposta accanto a ogni elemento                                                      |
+| `Associazione` | Consegna e due elenchi sotto `## Sinistra` e `## Destra` | Colonne separate da uno spazio per tracciare collegamenti |
 | `Completamento`        | Testo con spazi, per esempio `__________`  | Interlinea adatta al completamento; i vuoti sono quelli scritti nel testo                       |
 
 L’estensione impagina i contenuti; non valuta risposte né genera automaticamente
 soluzioni o alternative. Per SM, VF ed Etichettare inserisci un elenco nella variante.
 Trovi un file per ogni tipo negli [esempi](../esempi/README.md).
+
+Per **Associazione**, scegli il collegamento omonimo nel file vuoto. Sostituisci
+la consegna e le voci d'esempio sotto `## Sinistra` e `## Destra`; conserva i due
+marcatori. La stampa dispone le colonne con uno spazio centrale per le linee
+tracciate a penna. Sintassi e limiti nel [riferimento](../riferimento/formato-esercizi.md#associazione).
 
 ## Gestire le varianti
 

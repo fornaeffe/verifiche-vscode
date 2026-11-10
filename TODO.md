@@ -61,6 +61,20 @@ Usare fixture sintetiche e profili isolati per le prove tecniche.
 
 ## Completato
 
+- [x] **Tipo Associazione** (10 novembre 2026): consegna e sezioni Markdown
+  `## Sinistra` / `## Destra` con elenchi indipendenti, enfasi e formule in linea;
+  template con esempi, punti verso il centro e spazio per le linee sulla stampa.
+  Diagnostica delle strutture non valide nell'esercizio e nella verifica;
+  anteprima, selettore varianti e PDF condividono il rendering. CSS strutturale
+  incluso prima dello stile dei dati, senza scrivere nelle cartelle esistenti.
+  Manuale ed esempi aggiornati: sei esercizi per traccia, totale ancora 10 punti.
+  Superati 43 test, build, controllo documentale, CLI sugli esempi ed Extension
+  Host Windows VS Code 1.100.0; controlli Chromium su colonne, testo su più righe,
+  formule, punti, selettore e personalizzazione CSS. PDF sintetici A4 ispezionati:
+  anteprima ed export hanno stesso testo e numero di pagine. Verificata la presenza
+  dei nuovi asset nell'elenco dei file distribuibili. Nessun nuovo VSIX,
+  installazione nel profilo ordinario, collaudo macOS/Linux, commit o push.
+
 - [x] **Preparazione release 0.1.6** (22 ottobre 2026): manifest e lockfile
   allineati, changelog datato; `markdown-it` aggiornato da 14.3.2 a 14.3.3
   per GHSA-gfr2-rv44-r23c e GHSA-vfgh-jcmw-g37q. Rimane soltanto la segnalazione

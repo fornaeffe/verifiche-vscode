@@ -25,7 +25,7 @@ Descrivi l’evaporazione dell’acqua.
 
 | Campo    | Regola                                                                                          |
 | -------- | ----------------------------------------------------------------------------------------------- |
-| `tipo`   | Obbligatorio: `A`, `SM`, `VF`, `Etichettare` o `Completamento`, rispettando maiuscole/minuscole |
+| `tipo`   | Obbligatorio: `A`, `SM`, `VF`, `Etichettare`, `Completamento` o `Associazione`, rispettando maiuscole/minuscole |
 | `titolo` | Facoltativo; titolo descrittivo, non identificatore né testo della domanda                      |
 | `id`     | Vietato nel front matter: l’identificatore deriva dal percorso                                  |
 
@@ -71,6 +71,49 @@ Scegli il passaggio da solido a liquido.
 - Condensazione
 - Sublimazione
 ```
+
+## Associazione
+
+Con `tipo: Associazione`, ogni variante contiene la consegna, poi due sezioni
+`## Sinistra` e `## Destra`, in questo ordine, ciascuna una sola volta. I marcatori
+sono titoli Markdown di livello 2 al livello principale, senza enfasi; non vengono
+stampati. Testo o titoli dentro codice, citazioni ed elenchi non sono marcatori.
+
+```markdown
+---
+tipo: Associazione
+titolo: Passaggi di stato
+---
+
+:::variante base
+Collega con una linea ciascun elemento a sinistra alla descrizione a destra.
+
+## Sinistra
+
+- Fusione
+- Evaporazione
+- Solidificazione
+
+## Destra
+
+- Passaggio da liquido a gas
+- Passaggio da liquido a solido
+- Passaggio da solido a liquido
+:::
+```
+
+La consegna è obbligatoria e ammette normale Markdown. Ogni colonna richiede
+un solo elenco puntato non vuoto; ogni voce contiene un solo paragrafo di testo
+con Markdown in linea, per esempio enfasi e formule `$...$`. Sono consentiti
+a capo nel paragrafo; non sono supportati sottoelenchi, immagini, HTML, formule
+display `$$...$$`, altri blocchi o testo fuori dall'elenco della colonna.
+
+Le colonne possono avere lunghezze diverse. L'ordine resta quello scritto;
+elementi alla stessa altezza non indicano abbinamenti corretti. Non sono memorizzate
+soluzioni e non avviene alcun rimescolamento automatico delle colonne.
+Anteprima e PDF mostrano due colonne con punti verso lo spazio centrale vuoto,
+riservato alle linee tracciate a penna sulla stampa. L'anteprima non è un editor
+di collegamenti. Le varianti vuote restano bozze salvabili, ma non stampabili.
 
 ## Formule
 

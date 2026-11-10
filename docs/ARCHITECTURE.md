@@ -46,6 +46,12 @@ versione. I contenuti non ricevono il nonce degli script del pannello.
 Anche le schede esercizio e del selettore includono la classe del tipo, necessaria
 per risposte VF/Etichettare e interlinea Completamento.
 
+Associazione riconosce i titoli principali `## Sinistra` e `## Destra` e valida
+i due elenchi sui token Markdown, senza modificare i delimitatori delle varianti.
+`media/associazione.css` fornisce la struttura delle colonne: anteprima, schede e
+PDF lo caricano sempre prima dello stile dei dati, anche se quest'ultimo proviene
+da un setup precedente. Non viene copiato né scritto nelle cartelle dati.
+
 Il rendering può annotare le occorrenze con indici strutturali solo per l’anteprima,
 contando anche gli esercizi omessi. `preview.ts` associa questi indici ai range YAML
 e alla variante risolta nello snapshot; i messaggi di navigazione richiedono la
@@ -116,7 +122,7 @@ La suite prova anche setup nuovo/vuoto, annullamenti, collisioni, Git facoltativ
 assente, setting annidato persistente e uso della cartella generata. Il comando reale
 viene aperto e annullato con CDP senza un documento attivo. `tools/check-styles.mjs`
 controlla gli iframe salvati dal vero host in Chromium, anche in modalità stampa:
-cinque tipi, risposte lunghe senza sovrapposizioni, immagini/formule e assenza delle
+sei tipi, risposte lunghe senza sovrapposizioni, immagini/formule e assenza delle
 classi legacy. PDF e screenshot sintetici sono in `test-results/`, ignorata da Git.
 
 Per provare un VSIX senza il checkout del sorgente, installarlo in un profilo VS Code

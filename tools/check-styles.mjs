@@ -59,9 +59,59 @@ export async function checkStyles(output = path.resolve("test-results")) {
         assert.equal(p.overlap, false, "Risposta sovrapposta al testo");
       }
     };
+    const checkAssociation = async (frame) => {
+      const geometry = await frame
+        .locator(".associazione-colonne")
+        .evaluate((grid) => {
+          const left = grid.querySelector(".associazione-sinistra"),
+            right = grid.querySelector(".associazione-destra"),
+            a = left.getBoundingClientRect(),
+            b = right.getBoundingClientRect();
+          return {
+            gap: b.left - a.right,
+            width: grid.getBoundingClientRect().width,
+            aligned: Math.abs(a.top - b.top) < 1,
+            items: [...grid.querySelectorAll("li")].map((li) => {
+              const text = li
+                  .querySelector(".associazione-testo")
+                  .getBoundingClientRect(),
+                point = li
+                  .querySelector(".associazione-punto")
+                  .getBoundingClientRect(),
+                box = li.getBoundingClientRect();
+              return {
+                height: box.height,
+                contained:
+                  text.left >= box.left - 1 && text.right <= box.right + 1,
+                noOverlap: li.closest(".associazione-sinistra")
+                  ? text.right <= point.left
+                  : point.right <= text.left,
+              };
+            }),
+          };
+        });
+      assert.ok(
+        geometry.width > 0 && geometry.gap >= geometry.width * 0.29,
+        "Spazio centrale insufficiente",
+      );
+      assert.ok(
+        geometry.aligned,
+        "Le colonne devono iniziare alla stessa altezza",
+      );
+      for (const item of geometry.items) {
+        assert.ok(
+          item.height >= (10 * 96) / 25.4 - 1,
+          "Elementi troppo ravvicinati",
+        );
+        assert.ok(
+          item.contained && item.noOverlap,
+          "Testo o punti sovrapposti",
+        );
+      }
+    };
     const exam = await load("style-preview.html");
-    assert.equal(await exam.locator(".esercizio").count(), 5);
-    assert.equal(await exam.locator(".punti").count(), 5);
+    assert.equal(await exam.locator(".esercizio").count(), 6);
+    assert.equal(await exam.locator(".punti").count(), 6);
     assert.equal(await exam.locator(".page-break").count(), 1);
     assert.equal(
       await exam
@@ -92,6 +142,16 @@ export async function checkStyles(output = path.resolve("test-results")) {
       ) < 0.1,
     );
     await checkResponses(exam);
+    await checkAssociation(exam);
+    assert.equal(await exam.locator(".associazione-sinistra li").count(), 2);
+    assert.equal(await exam.locator(".associazione-destra li").count(), 3);
+    assert.ok(
+      (await exam
+        .locator(".associazione-destra li")
+        .nth(1)
+        .evaluate((li) => li.getBoundingClientRect().height)) >
+        (10 * 96) / 25.4,
+    );
     for (const legacy of [
       "data",
       "vf-grid",
@@ -120,6 +180,7 @@ export async function checkStyles(output = path.resolve("test-results")) {
       fullPage: true,
     });
     await page.emulateMedia({ media: "print" });
+    await checkAssociation(exam);
     assert.equal(
       await exam
         .locator(".page-break")
@@ -141,7 +202,14 @@ export async function checkStyles(output = path.resolve("test-results")) {
       printBackground: true,
     });
     await page.emulateMedia({ media: "screen" });
-    for (const type of ["A", "SM", "VF", "Etichettare", "Completamento"]) {
+    for (const type of [
+      "A",
+      "SM",
+      "VF",
+      "Etichettare",
+      "Completamento",
+      "Associazione",
+    ]) {
       const frame = await load(`style-exercise-${type}.html`);
       if (type === "VF" || type === "Etichettare") await checkResponses(frame);
       if (type === "Completamento")
@@ -151,7 +219,35 @@ export async function checkStyles(output = path.resolve("test-results")) {
             .evaluate((el) => parseFloat(getComputedStyle(el).lineHeight))) >
             20,
         );
+      if (type === "Associazione") {
+        await checkAssociation(frame);
+        await page.screenshot({
+          path: path.join(output, "association-preview.png"),
+          fullPage: true,
+        });
+        await page.emulateMedia({ media: "print" });
+        await checkAssociation(frame);
+        await page.emulateMedia({ media: "screen" });
+        // A later custom stylesheet can still override the built-in structure.
+        // srcdoc is script-sandboxed: style load callbacks do not run there.
+        await frame.evaluate(() => {
+          const style = document.createElement("style");
+          style.textContent =
+            ".associazione-colonne { grid-template-columns: 1fr 1fr 1fr; }";
+          document.head.append(style);
+        });
+        assert.ok(
+          await frame.locator(".associazione-colonne").evaluate((grid) => {
+            const widths = getComputedStyle(grid)
+              .gridTemplateColumns.split(" ")
+              .map(parseFloat);
+            return Math.abs(widths[0] - widths[1]) < 1;
+          }),
+        );
+      }
     }
+    const picker = await load("style-picker-Associazione.html");
+    await checkAssociation(picker);
     console.log(
       "PASS: Chromium screen/print styles, SM spacing, all exercise previews, long VF/Etichettare answers without overlap, image/math, legacy CSS absent",
     );
