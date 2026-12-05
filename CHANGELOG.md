@@ -1,6 +1,6 @@
 # Novità
 
-## Non rilasciato
+## 0.3.0 — 2026-12-05
 
 - Usa `{{totale_punti}}` nel testo YAML per mostrare il totale della traccia
   nella posizione scelta. Rimosso il totale automatico a fondo verifica.

@@ -61,6 +61,15 @@ Usare fixture sintetiche e profili isolati per le prove tecniche.
 
 ## Completato
 
+- [x] **Preparazione release 0.3.0** (5 dicembre 2026). Manifest, lockfile e
+  changelog allineati per il segnaposto `{{totale_punti}}` (`994034a`). Superati
+  `npm ci`, controllo documentale, 45 test di dominio, build ed Extension Host
+  su VS Code 1.147.0 per Windows, dal checkout e dal VSIX estratto. Nel VSIX
+  verificati versione, manuale ed esclusioni. La CLI del pacchetto valida gli
+  esempi e ha prodotto tre PDF sintetici con i totali attesi (5 e 3 punti) e
+  una traccia senza totale. L’audit di produzione segnala una vulnerabilità
+  di gravità bassa in KaTeX. Distribuzione e collaudi manuali restano aperti.
+
 - [x] **Totale dei punti nel testo della verifica**: `{{totale_punti}}` mostra
   il totale della traccia in contenuti, istruzioni e testi differenziati.
   Rimosso il footer automatico. Superati i test di dominio, la build, il controllo
