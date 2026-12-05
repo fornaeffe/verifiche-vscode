@@ -61,6 +61,15 @@ Usare fixture sintetiche e profili isolati per le prove tecniche.
 
 ## Completato
 
+- [x] **Preparazione release 0.2.0** (5 dicembre 2026). Manifest e lockfile
+  allineati, changelog datato basato sugli ultimi tre commit. Superati `npm ci`,
+  controllo documentale, 43 test di dominio, build ed Extension Host su Windows
+  con VS Code 1.147.0, sia dal checkout sia dal VSIX estratto. Nel pacchetto
+  verificati versione, manuale ed esclusioni. La CLI distribuita valida gli
+  esempi sintetici. L’audit delle dipendenze di produzione segnala una
+  vulnerabilità di gravità bassa in KaTeX. Distribuzione e collaudi manuali
+  restano aperti.
+
 - [x] **Risoluzione moduli TypeScript** (5 dicembre 2026): configurati
   `module: preserve`, `moduleResolution: bundler` e i tipi di Node espliciti.
   Superati i 43 test di dominio, la build con TypeScript 5.9.3 e il controllo

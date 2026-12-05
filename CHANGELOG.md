@@ -1,6 +1,6 @@
 # Novità
 
-## Non rilasciato
+## 0.2.0 — 2026-12-05
 
 - Serve VS Code desktop 1.147.0 o successivo.
 - Tipo **Associazione**: consegna e colonne `## Sinistra` / `## Destra`, con
@@ -8,6 +8,11 @@
   stampa. Validazione della struttura e supporto in anteprima, selettore e PDF.
 - Stile strutturale di Associazione incluso anche con CSS personali preesistenti,
   senza sovrascrivere i file della cartella dati.
+- Nell’anteprima le icone dei riferimenti restano allineate all’inizio di ogni
+  esercizio anche con lo zoom. Si nascondono se manca spazio o se si
+  sovrapporrebbero, poi ricompaiono quando c’è spazio.
+- Per lo sviluppo, TypeScript usa `module: preserve`, la risoluzione dei moduli
+  `bundler` e la dichiarazione esplicita dei tipi Node.
 
 ## 0.1.6 — 2026-10-22
 
