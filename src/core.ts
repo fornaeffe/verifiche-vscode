@@ -386,42 +386,55 @@ export function render(
     return html;
   };
   const instruction = (i: any) => {
-    if (typeof i === "string") return markdown(i);
-    const text = resolve(i.versioni, trace) ?? i.testo;
+    const text =
+      typeof i === "string" ? i : (resolve(i.versioni, trace) ?? i.testo);
     if (i.versioni && text === undefined)
       throw Error("Istruzioni: variante non risolta per " + trace);
-    return markdown(text ?? "");
+    // The total is complete only after visiting all the blocks in the trace.
+    return (formattedTotal: string) =>
+      markdown((text ?? "").replaceAll("{{totale_punti}}", formattedTotal));
   };
-  const blocks = (list: any[]): string =>
-    list
-      .map((b) => {
-        if (b.contenuto) return instruction(b.contenuto);
-        if (b.salto_pagina) return '<div class="page-break"></div>';
-        if (b.gruppo)
-          return `<div class="istruzioni">${score(b.gruppo.punti)}${instruction(b.gruppo.istruzioni ?? "")}</div>${blocks(b.gruppo.esercizi)}`;
-        if (b.istruzioni !== undefined)
-          return `<div class="istruzioni">${score(b.istruzioni.punti)}${instruction(b.istruzioni)}</div>`;
-        if (b.esercizio) {
-          const reference = referenceIndex++;
-          const u =
-            typeof b.esercizio === "string"
-              ? { ...b, id: b.esercizio }
-              : b.esercizio;
-          const e = lib.exercises.get(u.id);
-          if (!e) throw Error("Esercizio inesistente: " + u.id);
-          const variant = resolve(u.versioni, trace);
-          if (variant === "") return "";
-          if (!Object.hasOwn(e.varianti, variant ?? ""))
-            throw Error(
-              `${u.id}, traccia ${trace}: variante non risolta (${variant})`,
-            );
-          order.push(u.id);
-          return `<section${previewReferences ? ` data-preview-ref="${reference}"` : ""} class="esercizio ${e.tipo.toLowerCase()} ${esc(u.attributi?.class || "")}" ${u.attributi?.style ? `style="${esc(u.attributi.style)}"` : ""}><span class="numero">${++count}.</span>${score(u.punti)}${content(e.varianti[variant], e.tipo, !!e.origine)}</section>`;
-        }
-        throw Error("Blocco non riconosciuto");
-      })
-      .join("\n");
-  let body = blocks(v.blocchi);
+  const blocks = (list: any[]): ((formattedTotal: string) => string) => {
+    const fragments = list.map((b) => {
+      if (b.contenuto !== undefined) return instruction(b.contenuto);
+      if (b.salto_pagina) return '<div class="page-break"></div>';
+      if (b.gruppo || b.istruzioni !== undefined) {
+        const pointsHtml = score((b.gruppo ?? b.istruzioni).punti);
+        const renderText = instruction(
+          b.gruppo ? (b.gruppo.istruzioni ?? "") : b.istruzioni,
+        );
+        const renderChildren = b.gruppo ? blocks(b.gruppo.esercizi) : undefined;
+        return (formattedTotal: string) =>
+          `<div class="istruzioni">${pointsHtml}${renderText(formattedTotal)}</div>${renderChildren?.(formattedTotal) ?? ""}`;
+      }
+      if (b.esercizio) {
+        const reference = referenceIndex++;
+        const u =
+          typeof b.esercizio === "string"
+            ? { ...b, id: b.esercizio }
+            : b.esercizio;
+        const e = lib.exercises.get(u.id);
+        if (!e) throw Error("Esercizio inesistente: " + u.id);
+        const variant = resolve(u.versioni, trace);
+        if (variant === "") return "";
+        if (!Object.hasOwn(e.varianti, variant ?? ""))
+          throw Error(
+            `${u.id}, traccia ${trace}: variante non risolta (${variant})`,
+          );
+        order.push(u.id);
+        return `<section${previewReferences ? ` data-preview-ref="${reference}"` : ""} class="esercizio ${e.tipo.toLowerCase()} ${esc(u.attributi?.class || "")}" ${u.attributi?.style ? `style="${esc(u.attributi.style)}"` : ""}><span class="numero">${++count}.</span>${score(u.punti)}${content(e.varianti[variant], e.tipo, !!e.origine)}</section>`;
+      }
+      throw Error("Blocco non riconosciuto");
+    });
+    return (formattedTotal) =>
+      fragments
+        .map((fragment) =>
+          typeof fragment === "string" ? fragment : fragment(formattedTotal),
+        )
+        .join("\n");
+  };
+  const renderBody = blocks(v.blocchi);
+  let body = renderBody(total.toLocaleString("it-IT"));
   body = body.replace(
     /(src|href)="(?:\.\.\/)*allegati\/([^"?#]+)"/g,
     '$1="/allegati/$2"',
@@ -442,7 +455,7 @@ export function render(
     if (!fs.existsSync(localImages[index]!))
       throw Error("Allegato mancante: " + m[1]);
   }
-  const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>${esc(v.titolo)} — ${esc(trace)}</title><link rel="stylesheet" href="/vendor/katex.min.css"><link rel="stylesheet" href="/stili/associazione.css"><link rel="stylesheet" href="/stili/predefinito.css"></head><body><div class="header"><span>Nome e cognome: ____________________</span><span>Classe: ______</span><span>Data: __________</span></div><h1>${esc(v.titolo)}</h1><div class="traccia">${esc(t.pubblica ? "Traccia di esempio" : t.etichetta || "Traccia " + trace)}</div>${body}<footer>Totale: ${total.toLocaleString("it-IT")} punti</footer></body></html>`;
+  const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>${esc(v.titolo)} — ${esc(trace)}</title><link rel="stylesheet" href="/vendor/katex.min.css"><link rel="stylesheet" href="/stili/associazione.css"><link rel="stylesheet" href="/stili/predefinito.css"></head><body><div class="header"><span>Nome e cognome: ____________________</span><span>Classe: ______</span><span>Data: __________</span></div><h1>${esc(v.titolo)}</h1><div class="traccia">${esc(t.pubblica ? "Traccia di esempio" : t.etichetta || "Traccia " + trace)}</div>${body}</body></html>`;
   return { html, total, count, order };
 }
 export function validate(

@@ -122,12 +122,6 @@ img {
   break-after: page;
 }
 
-footer {
-  margin-top: 6mm;
-  font-size: 10pt;
-  text-align: right;
-}
-
 @page {
   size: A4;
   margin: 8mm;

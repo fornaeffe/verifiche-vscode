@@ -144,5 +144,5 @@ Puoi aggiungere in fondo al CSS, per esempio:
 Nella verifica applica la classe all’esercizio con `attributi: {class: compatto}`.
 Sono disponibili `.esercizio`, `.a`, `.sm`, `.vf`, `.etichettare`, `.completamento`,
 `.associazione`, `.istruzioni`, `.opzioni`, `.risposta`, `.punti`, `.numero`, `.traccia`, `.header`,
-`.page-break` e `footer`. Mantieni CSS e immagini locali per l’uso offline.
+`.page-break`. Mantieni CSS e immagini locali per l’uso offline.
 Per forzare una pagina nuova usa il blocco YAML `salto_pagina: true`.

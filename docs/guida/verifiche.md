@@ -75,6 +75,9 @@ I punteggi scritti su esercizi, gruppi e blocchi istruzioni si sommano: il punte
 del gruppo non sostituisce né ripartisce quelli dei figli. Per un totale di gruppo
 unico, lascia senza punti i figli. I dettagli sono nel [riferimento](../riferimento/formato-verifiche.md#punteggi).
 
+Per mostrare il totale nel punto che preferisci, scrivi `{{totale_punti}}` nel
+testo di un blocco. L’anteprima e il PDF mostrano lì il totale della traccia.
+
 Controlla tutte le tracce nell’anteprima e usa **Verifiche: Controlla tutti i contenuti**
 con un file dati attivo. Il canale Output **Verifiche — controllo** riporta errori,
 avvisi e totali. Una bozza errata estranea non impedisce l’anteprima della verifica corrente.

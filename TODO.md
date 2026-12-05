@@ -61,6 +61,12 @@ Usare fixture sintetiche e profili isolati per le prove tecniche.
 
 ## Completato
 
+- [x] **Totale dei punti nel testo della verifica**: `{{totale_punti}}` mostra
+  il totale della traccia in contenuti, istruzioni e testi differenziati.
+  Rimosso il footer automatico. Superati i test di dominio, la build, il controllo
+  documentale e la suite Extension Host su VS Code 1.147.0 per Windows.
+  Verificato il testo di tre PDF sintetici con e senza segnaposto.
+
 - [x] **Preparazione release 0.2.0** (5 dicembre 2026). Manifest e lockfile
   allineati, changelog datato basato sugli ultimi tre commit. Superati `npm ci`,
   controllo documentale, 43 test di dominio, build ed Extension Host su Windows

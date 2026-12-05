@@ -1,5 +1,10 @@
 # Novità
 
+## Non rilasciato
+
+- Usa `{{totale_punti}}` nel testo YAML per mostrare il totale della traccia
+  nella posizione scelta. Rimosso il totale automatico a fondo verifica.
+
 ## 0.2.0 — 2026-12-05
 
 - Serve VS Code desktop 1.147.0 o successivo.

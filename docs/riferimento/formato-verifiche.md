@@ -186,6 +186,18 @@ Per ottenere un totale di **4**, assegna i punti al gruppo oppure ai figli.
 Il default automatico dei nuovi inserimenti evita di aggiungere `punti: 1`
 se un gruppo antenato ha già un punteggio, ma non modifica i punti preesistenti.
 
+Per mostrare il totale in anteprima e nel PDF, inserisci `{{totale_punti}}`
+nel testo di un blocco `contenuto` o `istruzioni`, anche nelle istruzioni di un
+gruppo. Puoi usarlo sia nel testo comune sia nei valori di `versioni`.
+Ogni occorrenza nel testo scelto per la traccia diventa il totale della traccia,
+formattato come numero italiano (per esempio `7,5` o `0`).
+Senza il segnaposto il totale resta disponibile nel controllo dei contenuti.
+
+```yaml
+- contenuto: |
+    **Punteggio massimo:** {{totale_punti}} punti.
+```
+
 Il controllo globale segnala come avvisi i totali diversi fra tracce e gli
 esercizi ripetuti. Gli avvisi richiedono una valutazione del contenuto; non sono
 necessariamente errori. Il salvataggio di bozze resta sempre possibile.
