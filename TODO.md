@@ -61,6 +61,12 @@ Usare fixture sintetiche e profili isolati per le prove tecniche.
 
 ## Completato
 
+- [x] **Risoluzione moduli TypeScript** (5 dicembre 2026): configurati
+  `module: preserve`, `moduleResolution: bundler` e i tipi di Node espliciti.
+  Superati i 43 test di dominio, la build con TypeScript 5.9.3 e il controllo
+  dei tipi con TypeScript 6.0.3. Superata la suite Extension Host su VS Code
+  1.147.0 per Windows.
+
 - [x] **Tipo Associazione** (10 novembre 2026): consegna e sezioni Markdown
   `## Sinistra` / `## Destra` con elenchi indipendenti, enfasi e formule in linea;
   template con esempi, punti verso il centro e spazio per le linee sulla stampa.
