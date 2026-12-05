@@ -8,7 +8,7 @@ né il codice sorgente dell’estensione; dopo l’installazione di Chromium puo
 ## Iniziare
 
 1. Installa il file `.vsix` con **Extensions: Install from VSIX…** nel menu della
-   vista Estensioni. Serve **VS Code desktop 1.100 o successivo** e un workspace attendibile.
+   vista Estensioni. Serve **VS Code desktop 1.147.0 o successivo** e un workspace attendibile.
 2. Dalla Command Palette esegui **Verifiche: Crea cartella dati…**. Scegli una
    cartella nuova o vuota; Git locale è facoltativo.
 3. Apri **Verifiche: Apri guida** e segui [La prima verifica](docs/guida/prima-verifica.md),

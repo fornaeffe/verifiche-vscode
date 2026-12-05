@@ -45,6 +45,8 @@ try {
     external: ["vscode"],
   });
   const executable = process.env.VSCODE_EXECUTABLE;
+  const manifest = JSON.parse(await fs.readFile("package.json", "utf8"));
+  const minimumVSCode = manifest.engines.vscode.replace(/^\^/, "");
   const server = net.createServer();
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const port = server.address().port;
@@ -55,7 +57,7 @@ try {
     extensionTestsPath: path.resolve(".vscode-test/suite.cjs"),
     ...(executable
       ? { vscodeExecutablePath: executable }
-      : { version: "1.100.0" }),
+      : { version: minimumVSCode }),
     launchArgs: [
       workspaceFile,
       "--disable-extensions",
@@ -292,23 +294,68 @@ try {
         "variant",
         `(() => {
         const tools=[...document.querySelectorAll('.ref-tools')];
-        if(tools.length!==2||!tools[1].dataset.description.includes('seconda · da default'))return false;
+        if(tools.length!==2||!tools[1].dataset.description.includes('seconda · da default'))
+          throw Error('Expected two reference buttons with the inherited variant');
         const frame=document.querySelector('iframe');
-        const section=frame.contentDocument.querySelector('section[data-preview-ref="0"]');
-        const expected=frame.getBoundingClientRect().top+section.getBoundingClientRect().top*Number(frame.contentDocument.body.style.zoom);
-        if(Math.abs(tools[0].getBoundingClientRect().top-expected)>2)return false;
-        if(Math.abs(frame.clientWidth-frame.parentElement.clientWidth)>2)return false;
-        if(tools.some(t=>t.children.length!==1||t.getBoundingClientRect().right>frame.getBoundingClientRect().right||t.getBoundingClientRect().left<frame.getBoundingClientRect().left))return false;
+        const article=frame.parentElement;
+        const sectionFor=tool=>frame.contentDocument.querySelector('section[data-preview-ref="'+tool.dataset.ref+'"]');
+        const sectionTop=tool=>{
+          const section=sectionFor(tool);
+          const x=frame.clientWidth/2;
+          for(let y=0;y<frame.clientHeight;y++){
+            if(section.contains(frame.contentDocument.elementFromPoint(x,y)))return y;
+          }
+          throw Error('Exercise not hit-tested in its iframe: '+tool.dataset.ref);
+        };
+        const checkAlignment=()=>tools.forEach(tool=>{
+          const icon=tool.querySelector('.ref-open').getBoundingClientRect();
+          const difference=icon.top-frame.getBoundingClientRect().top-sectionTop(tool);
+          if(icon.height!==22||Math.abs(difference)>1)
+            throw Error('Reference '+tool.dataset.ref+' at '+frame.clientWidth+'px: icon height '+icon.height+', vertical offset '+difference);
+        });
+        const resize=width=>{
+          article.style.width=width;
+          window.dispatchEvent(new Event('resize'));
+        };
+        checkAlignment();
+        if(Math.abs(frame.clientWidth-article.clientWidth)>2)
+          throw Error('Preview must fill the article width');
+        const first=sectionFor(tools[0]);
+        const originalHeight=first.style.height;
+        try {
+          // Give the fixture a short exercise with a predictable anchor distance.
+          first.style.height='40px';
+          resize('500px');
+          if(Number(frame.contentDocument.body.style.zoom)>=1)
+            throw Error('Preview must be scaled at 500px');
+          checkAlignment();
+          resize('150px');
+          const gap=sectionTop(tools[1])-sectionTop(tools[0]);
+          if(gap>=24||
+             tools.some(tool=>tool.getClientRects().length)||
+             !document.querySelector('#references').checked)
+            throw Error('Colliding icons must disappear without changing the preference. Anchor distance: '+gap);
+          resize('500px');
+          checkAlignment();
+        } finally {
+          first.style.height=originalHeight;
+          resize('');
+        }
+        if(tools.some(t=>t.children.length!==1||t.getBoundingClientRect().right>frame.getBoundingClientRect().right||t.getBoundingClientRect().left<frame.getBoundingClientRect().left))
+          throw Error('Each reference must have one button inside the preview');
         const trigger=document.querySelector('nav[data-ref="2"] .ref-open');
         trigger.click();
         const dialog=document.querySelector('#reference-dialog');
-        if(!dialog.open||!dialog.textContent.includes('seconda · da default'))return false;
+        if(!dialog.open||!dialog.textContent.includes('seconda · da default'))
+          throw Error('Reference dialog must identify the inherited variant');
         const actions=[...dialog.querySelectorAll('[data-destination]')];
-        if(actions[0].getBoundingClientRect().bottom>actions[1].getBoundingClientRect().top)return false;
+        if(actions[0].getBoundingClientRect().bottom>actions[1].getBoundingClientRect().top)
+          throw Error('Reference dialog actions must be on separate rows');
         const bounds=dialog.getBoundingClientRect();
-        if(bounds.left<0||bounds.right>innerWidth||bounds.top<0||bounds.bottom>innerHeight)return false;
+        if(bounds.left<0||bounds.right>innerWidth||bounds.top<0||bounds.bottom>innerHeight)
+          throw Error('Reference dialog outside the viewport: '+JSON.stringify(bounds));
         dialog.dispatchEvent(new MouseEvent('click',{clientX:0,clientY:0}));
-        if(dialog.open)return false;
+        if(dialog.open)throw Error('Clicking outside must close the reference dialog');
         trigger.click();
         dialog.querySelector('[data-destination="variant"]').click();return true;
       })()`,

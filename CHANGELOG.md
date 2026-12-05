@@ -2,6 +2,7 @@
 
 ## Non rilasciato
 
+- Serve VS Code desktop 1.147.0 o successivo.
 - Tipo **Associazione**: consegna e colonne `## Sinistra` / `## Destra`, con
   template d'esempio, punti di collegamento e spazio centrale per le linee sulla
   stampa. Validazione della struttura e supporto in anteprima, selettore e PDF.

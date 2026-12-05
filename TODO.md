@@ -104,6 +104,15 @@ Usare fixture sintetiche e profili isolati per le prove tecniche.
       righe, chiusura con Esc/clic esterno e ripristino del focus. Nessun indice aggiunto.
       Manuale, architettura e contratto iniziale aggiornati. Restano da provare il
       flusso nell’uso quotidiano e su macOS/Linux; nessun nuovo VSIX creato o installato.
+      Il 5 dicembre 2026 le icone sono state ancorate al bordo superiore degli
+      esercizi e vengono nascoste quando lo spazio è insufficiente. Verificati
+      allineamento con zoom, dimensione fissa e ricomparsa nella webview di VS Code
+      1.100.0 su Windows e in Chromium 153 con fixture sintetiche. Superati anche
+      43 test, build e controllo documentale.
+      La versione minima è stata poi portata a VS Code 1.147.0, che include
+      lo zoom nelle coordinate della webview. Rimosso il ramo di compatibilità.
+      Superati 43 test, build, controllo documentale ed Extension Host su Windows
+      con VS Code 1.147.0, inclusi allineamento e visibilità al ridimensionamento.
 
 - [x] **Preparazione release 0.1.5** (15 ottobre 2026): versione coerente in
   manifest e lockfile, changelog datato per i gruppi riordinabili casualmente.

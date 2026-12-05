@@ -17,8 +17,9 @@ npm run test:integration
 npm run package
 ```
 
-La suite Extension Host scarica VS Code 1.100.0 se necessario; i test PDF richiedono
-Chromium disponibile per Playwright (`npx playwright install chromium` se manca).
+La suite Extension Host scarica la versione minima di VS Code dichiarata in
+`package.json`. I test PDF richiedono Chromium per Playwright
+(`npx playwright install chromium` se manca).
 `VSCODE_EXECUTABLE` permette di scegliere un eseguibile VS Code già presente.
 La prima preparazione può richiedere Internet.
 

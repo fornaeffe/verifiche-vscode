@@ -1,7 +1,7 @@
 # Manuale di Verifiche
 
 Guida all’utilizzo dell’estensione VS Code. Per iniziare serve l’estensione
-installata in VS Code desktop 1.100 o successivo, in un workspace attendibile.
+installata in VS Code desktop 1.147.0 o successivo, in un workspace attendibile.
 Apri questo indice con **Verifiche: Apri guida** dalla Command Palette
 (`Ctrl+Shift+P`, `Cmd+Shift+P` su macOS). I collegamenti locali funzionano anche offline.
 

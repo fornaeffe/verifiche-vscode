@@ -16,6 +16,8 @@ indica un’assegnazione ereditata. Puoi raggiungere il pulsante con Tab e aprir
 con Invio o Spazio. Esc o un clic all’esterno chiudono il dialog.
 
 Il foglio usa tutta la larghezza disponibile anche con i riferimenti visibili.
+Se il pannello si restringe al punto che le icone si sovrapporrebbero, i pulsanti
+scompaiono e ricompaiono automaticamente quando c’è spazio.
 Pulsanti e dialog sono strumenti sovrapposti dell’anteprima, assenti dai PDF.
 
 - **Vai al riferimento YAML** seleziona l’esatta occorrenza nella verifica,

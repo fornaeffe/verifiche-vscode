@@ -59,18 +59,29 @@
       dialog.close();
   });
   dialog?.addEventListener("close", () => {
-    currentReference?.focus({ preventScroll: true });
+    const target = currentReference?.getClientRects().length
+      ? currentReference
+      : toggle;
+    target?.focus({ preventScroll: true });
     currentReference = undefined;
   });
   const layout = () => {
-    document.querySelectorAll("iframe").forEach((frame) => {
+    document.querySelectorAll(".with-references iframe").forEach((frame) => {
       const content = frame.contentDocument;
-      if (!content?.body) return;
-      let bottom = 0;
+      const article = frame.parentElement;
+      const firstNav = article.querySelector(".ref-tools");
+      if (!content?.body || !firstNav) return;
+      const frameTop =
+        frame.getBoundingClientRect().top -
+        article.getBoundingClientRect().top -
+        article.clientTop;
+      const { height, width, right } = getComputedStyle(firstNav);
+      const spacing = parseFloat(height) + 2;
+      const tops = [];
       content
         .querySelectorAll("section[data-preview-ref]")
         .forEach((section, number) => {
-          const nav = frame.parentElement.querySelector(
+          const nav = article.querySelector(
             `nav[data-ref="${section.dataset.previewRef}"]`,
           );
           if (!nav) return;
@@ -78,16 +89,19 @@
           const label = `Esercizio ${number + 1} · ${nav.dataset.description}`;
           button.title = label;
           button.setAttribute("aria-label", `Riferimenti ${label}`);
-          const top = Math.max(
-            section.getBoundingClientRect().top *
-              (Number(content.body.style.zoom) || 1) +
-              frame.offsetTop,
-            bottom,
-          );
+          const top = frameTop + section.getBoundingClientRect().top;
           nav.style.top = `${top}px`;
-          bottom = top + nav.offsetHeight + 2;
+          tops.push(top);
         });
+      tops.sort((a, b) => a - b);
+      const fits =
+        tops.length > 0 &&
+        frame.clientWidth >= parseFloat(width) + parseFloat(right) &&
+        !tops.some((top, index) => index > 0 && top - tops[index - 1] < spacing);
+      article.classList.toggle("references-unplaced", !fits);
     });
+    if (dialog?.open && !currentReference?.getClientRects().length)
+      dialog.close();
     positionDialog();
   };
   let revealed = false;
@@ -101,7 +115,7 @@
     );
     if (!section) return;
     revealed = true;
-    const target = toggle?.checked ? nav : section;
+    const target = nav?.getClientRects().length ? nav : section;
     target.dataset.revealed = "true";
     target.scrollIntoView({ block: "center" });
     const old = target.style.outline;

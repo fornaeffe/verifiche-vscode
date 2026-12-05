@@ -57,6 +57,9 @@ contando anche gli esercizi omessi. `preview.ts` associa questi indici ai range 
 e alla variante risolta nello snapshot; i messaggi di navigazione richiedono la
 generazione corrente e sorgenti ancora coerenti. `media/preview-navigation.js`
 sovrappone al foglio un pulsante icona per esercizio, senza riservare colonne.
+Converte il bordo superiore dell’esercizio dalle coordinate dell’iframe, che
+includono già lo zoom, a quelle del foglio. Nasconde le icone a dimensione fissa
+quando lo spazio è insufficiente, mantenendo la preferenza «Mostra riferimenti».
 Un dialog modale nativo, posizionato vicino al pulsante e limitato al viewport,
 mostra i due comandi su righe separate; Esc e clic esterno lo chiudono restituendo
 il focus al pulsante. Controlli e script restano nel pannello esterno agli iframe. I PDF non ricevono annotazioni o controlli. L’apertura dei sorgenti
@@ -109,9 +112,9 @@ I test d'integrazione aprono due copie temporanee delle fixture in un workspace
 multi-root e in un Extension Development Host isolato, con impostazioni distinte
 per cartella e contenuti annidati nella seconda. Provano anche cambi dei settings
 senza riavvio e PDF reali nelle destinazioni relative e assolute configurate.
-Scaricano VS Code 1.100.0, oppure usano il percorso
-`VSCODE_EXECUTABLE` se impostato. Verificano anche il selettore nella webview reale
-attraverso una porta CDP locale effimera, usata soltanto dai test. Screenshot e log
+Scaricano la versione minima di VS Code dichiarata in `package.json`, oppure
+usano il percorso `VSCODE_EXECUTABLE` se impostato. Verificano anche il selettore
+nella webview reale attraverso una porta CDP locale effimera, usata soltanto dai test. Screenshot e log
 sono esclusi da Git. F5 usa invece la configurazione in `.vscode/launch.json`.
 La suite prova anche export casuali con gruppi annidati e buffer non salvati,
 annullamenti, validazione/riuso dei semi e nomi con sovrascrittura; con CDP apre
